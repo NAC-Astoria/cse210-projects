@@ -14,4 +14,7 @@ public class Entry
     {
         return $"{_date.ToString("MM/dd/yyyy")}|{_givenPrompt}|{_userEntry}";
     }
-}
+}public override string FileEntry()
+    {
+        return $"{_title}|{_description}|{_points}";
+    }
