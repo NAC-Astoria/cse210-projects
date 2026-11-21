@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 public class Word
 {
     private string _text;
@@ -8,13 +10,25 @@ public class Word
         _text = text;
         _isHidden = false;
     }
-    public void HideWord()
+    public void Hide()
     {
         _isHidden = true;
     }
+    public bool IsHidden()
+    {
+        return _isHidden;
+    }
 
     public string GetDisplayText()
-    {
-        return _text;
+    {   
+        if (_isHidden)
+        {
+            return new string('_', _text.Length);
+        }
+        else
+        {
+            return _text;
+        }
+        
     }
-}
+} 
