@@ -1,5 +1,6 @@
 public class Entry
 {
+    
     public string _userEntry;
     public DateTime _date = DateTime.Now;
     public string _givenPrompt;
@@ -14,7 +15,4 @@ public class Entry
     {
         return $"{_date.ToString("MM/dd/yyyy")}|{_givenPrompt}|{_userEntry}";
     }
-}public override string FileEntry()
-    {
-        return $"{_title}|{_description}|{_points}";
-    }
+}
