@@ -13,13 +13,13 @@ public class Menu
         "Quit"
     };
 
-    private List<string> _goalTypes = new List<string>
+    private List<string> _goalOptions = new List<string>
     {
         "Simple Goal",
         "Eternal Goal",
         "Checklist Goal"
     };
-
+    private string _goalType;
     public Menu()
     {
         
@@ -36,13 +36,13 @@ public class Menu
     public void CreateGoal()
     {
         Console.WriteLine("The goal types are: ");
-        for (int i = 0; i < _goalTypes.Count; i++)
+        for (int i = 0; i < _goalOptions.Count; i++)
         {
-            Console.WriteLine($"{i + 1}. {_goalTypes[i]}");
+            Console.WriteLine($"{i + 1}. {_goalOptions[i]}");
         }
 
         Console.WriteLine("Which kind of goal would you like to create? ");
-        string goalType = Console.ReadLine();
+        string goalOption = Console.ReadLine();
 
         Console.WriteLine("What is the name of your goal? ");
         string title = Console.ReadLine();
@@ -54,24 +54,27 @@ public class Menu
         string pointValueInput = Console.ReadLine();
         int pointValue = int.Parse(pointValueInput);
 
-        if (goalType == "1")
+        if (goalOption == "1")
         {   
-            _goals.Add(new SimpleGoal(title, description, pointValue));
+            _goalType = "Simple";
+            _goals.Add(new SimpleGoal(_goalType, title, description, pointValue));
         }
-        else if (goalType == "2")
+        else if (goalOption == "2")
         {
-            _goals.Add(new EternalGoal(title, description, pointValue));
+            _goalType = "Eternal";
+            _goals.Add(new EternalGoal(_goalType, title, description, pointValue));
         }
-        else if (goalType == "3")
+        else if (goalOption == "3")
         {
+            _goalType = "Checklist";
             Console.WriteLine("How many time does this goal need to be completed? ");
             string numberToCompleteInput = Console.ReadLine();
             int numberToComplete = int.Parse(numberToCompleteInput);
 
-            _goals.Add(new ChecklistGoal(title, description, pointValue, numberToComplete));
+            _goals.Add(new ChecklistGoal(_goalType, title, description, pointValue, numberToComplete));
         }
     }
-    public void DispalyGoals()
+    public void DisplayGoals()
     {   
         foreach (Goal goal in _goals)
         {
@@ -96,7 +99,34 @@ public class Menu
         foreach (string line in lines)
         {
             string[] parts = line.Split("|");
-            Goal loadedGoal = new SimpleGoal(parts[0], parts[1], int.Parse(parts[2]));
+            string goalType = parts[0];
+
+            if (goalType == "Simple")
+            {
+                string title = parts[1];
+                string description = parts[2];
+                int points = int.Parse(parts[3]);
+
+                _goals.Add(new SimpleGoal(goalType, title, description, points));
+            }
+            else if (goalType == "Eternal")
+            {
+                string title = parts[1];
+                string description = parts[2];
+                int points = int.Parse(parts[3]);
+
+                _goals.Add(new EternalGoal(goalType, title, description, points));
+            }
+            else if (goalType == "Checklist")
+            {
+                string title = parts[1];
+                string description = parts[2];
+                int points = int.Parse(parts[3]);
+                int numberToComplete = int.Parse(parts[4]);
+                
+
+                _goals.Add(new ChecklistGoal(goalType, title, description, points, numberToComplete));
+            }
         }
     }
     public void RecordEvent()

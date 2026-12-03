@@ -3,7 +3,7 @@ using System.Drawing;
 public class EternalGoal : Goal
 {
     public int _timesCompleted;
-    public EternalGoal(string title, string description, int points) : base(title, description, points)
+    public EternalGoal(string goalType, string title, string description, int points) : base(goalType, title, description, points)
     {
         
     }
@@ -14,10 +14,10 @@ public class EternalGoal : Goal
     }
     public override void DisplayGoal()
     {
-        Console.WriteLine($"{_title} {_description}.");
+        Console.WriteLine($"[ ] {_title} ({_description})");
     }
     public override string FileEntry()
     {
-        return $"{_title}|{_description}|{_points}";
+        return $"{_goalType}|{_title}|{_description}|{_points}";
     }
 }

@@ -1,6 +1,8 @@
 using System;
 using System.IO;
 
+// Working on isComplete
+
 class Program
 {
     static void Main(string[] args)
@@ -10,8 +12,6 @@ class Program
 
         while (quit == false)
         {
-            //working on load
-
             theMenu.DisplayMenu();
 
             Console.Write("What would you like to do? ");
@@ -23,7 +23,7 @@ class Program
             }
             else if (userSelection == "2")
             {//display goals
-                theMenu.DispalyGoals();
+                theMenu.DisplayGoals();
             }
             else if (userSelection == "3")
             {//save
@@ -34,7 +34,10 @@ class Program
             }
             else if (userSelection == "4")
             {//load
-                
+                Console.Write("What is the file name? ");
+                string filename = Console.ReadLine();
+
+                theMenu.Load(filename);
             }
             else if (userSelection == "5")
             {//record event

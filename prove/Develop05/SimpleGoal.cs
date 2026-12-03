@@ -2,7 +2,7 @@ public class SimpleGoal : Goal
 {
     //private bool _isComplete;
 
-    public SimpleGoal(string title, string description, int points) : base(title, description, points)
+    public SimpleGoal(string goalType, string title, string description, int points) : base(goalType, title, description, points)
     {
         
     }
@@ -12,10 +12,10 @@ public class SimpleGoal : Goal
     }
     public override void DisplayGoal()
     {
-        Console.WriteLine($"{_title} ({_description}).");
+        Console.WriteLine($"[ ] {_title} ({_description})");
     }
     public override string FileEntry()
     {
-        return $"{_title}|{_description}|{_points}";
+        return $"{_goalType}|{_title}|{_description}|{_points}";
     }
 }
