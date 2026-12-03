@@ -16,10 +16,6 @@ public class Video
     {
         _comments.Add(comment);
     }
-    public void GetComments()
-    {
-        
-    }
     public int GetCommentCount()
     {
         for (int i= 0; i < _comments.Count; i++){
