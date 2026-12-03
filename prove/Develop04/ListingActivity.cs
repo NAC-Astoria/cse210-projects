@@ -16,11 +16,6 @@ public class ListingActivity: Activity
         _activityName = "Listing";
         _description = "This Activity weill help you reflect on the good things in your life by having you list as many things as you can in a certain area.";   
     }
-
-    public List<string> GetUserList()
-    {
-        return [];
-    }
     public void RunListingActivity()
     {
         DisplayStartingMessage();
