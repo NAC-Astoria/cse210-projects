@@ -41,7 +41,8 @@ public class Order
     }
     public string GetShippingLabel()
     {
+        string customerName = _customer.GetCustomerName();
         string addressInfo = _customer.GetAddress().GetFullAddress();
-        return addressInfo;
+        return $"{customerName} \n{addressInfo}";
     }
 }

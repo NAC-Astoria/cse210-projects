@@ -14,7 +14,7 @@ public class Customer
     }
     public string GetCustomerName()
     {
-        return "";
+        return _name;
     }
     public Address GetAddress()
     {        
