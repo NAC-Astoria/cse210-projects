@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-// To exceed the requirements I have added a rank system
+// To exceed the requirements I have added a ranking system
 
 class Program
 {
