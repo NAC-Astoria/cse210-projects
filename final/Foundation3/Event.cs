@@ -18,7 +18,7 @@ public class Event
     }
     public string GetStandardDetails()
     {
-        return $"\n-- {_title} -- \nWhat: {_description} \nWhen: {_date} \nWhere: {_address.GetFullAddress()}";
+        return $"\n-- {_title} -- \nWhat: {_description} \nWhen: {_date} @{_time} \nWhere: {_address.GetFullAddress()}";
     }
     public string GetShortDescription()
     {
