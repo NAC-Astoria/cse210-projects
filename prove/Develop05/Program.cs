@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-// Working on isComplete
+// To exceed the requirements I have added a rank system
 
 class Program
 {
@@ -14,8 +14,9 @@ class Program
         {
             theMenu.DisplayMenu();
 
-            Console.Write("What would you like to do? ");
+            Console.Write("Select a choice from the menu: ");
             string userSelection = Console.ReadLine();
+            Console.WriteLine();
 
             if (userSelection == "1")
             {//create new goal

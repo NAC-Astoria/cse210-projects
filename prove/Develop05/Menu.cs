@@ -1,6 +1,7 @@
 using System.IO;
 public class Menu
 {
+    private string _rank;
     private int _pointTotal = 0;
     private List<Goal> _goals = new List<Goal>();
     private List<string> _options = new List<string>
@@ -24,10 +25,32 @@ public class Menu
     {
         
     }
+    public string GetRank()
+    {
+        if (_pointTotal >= 10000)
+        {
+            _rank = "Goal Overlord";
+        }
+        else if (_pointTotal >= 1000)
+        {
+            _rank = "Goal Master";
+        }
+        else if (_pointTotal >= 500)
+        {
+            _rank = "Goal Getter";
+        }
+        else
+        {
+            _rank = "Goal Sprout";
+        }
+        return _rank;
+    }
     public void DisplayMenu()
     {
-        Console.WriteLine($"\nYou have {_pointTotal} points.\n");
+        Console.WriteLine($"\nYou have {_pointTotal} points.");
+        Console.WriteLine($"Your current rank is: {GetRank()}\n");
 
+        Console.WriteLine("Menu Options:");
         for (int i = 0; i < _options.Count; i++)
         {
             Console.WriteLine($"{i + 1}. {_options[i]}");
@@ -35,22 +58,22 @@ public class Menu
     }
     public void CreateGoal()
     {
-        Console.WriteLine("The goal types are: ");
+        Console.WriteLine("The types of goals are: ");
         for (int i = 0; i < _goalOptions.Count; i++)
         {
             Console.WriteLine($"{i + 1}. {_goalOptions[i]}");
         }
 
-        Console.WriteLine("Which kind of goal would you like to create? ");
+        Console.Write("Which type of goal would you like to create? ");
         string goalOption = Console.ReadLine();
 
-        Console.WriteLine("What is the name of your goal? ");
+        Console.Write("What is the name of your goal? ");
         string title = Console.ReadLine();
 
-        Console.WriteLine("Give a short description of your goal: ");
+        Console.Write("Give a short description of your goal: ");
         string description = Console.ReadLine();
 
-        Console.WriteLine("How many points is this goal worth? ");
+        Console.Write("How many points is this goal worth? ");
         string pointValueInput = Console.ReadLine();
         int pointValue = int.Parse(pointValueInput);
 
@@ -65,27 +88,32 @@ public class Menu
             _goals.Add(new EternalGoal(_goalType, title, description, pointValue));
         }
         else if (goalOption == "3")
-        {
+        {            
             _goalType = "Checklist";
-            Console.WriteLine("How many time does this goal need to be completed? ");
-            string numberToCompleteInput = Console.ReadLine();
-            int numberToComplete = int.Parse(numberToCompleteInput);
 
-            _goals.Add(new ChecklistGoal(_goalType, title, description, pointValue, numberToComplete));
+            Console.Write("How many time does this goal need to be completed? ");
+            int numberToComplete = int.Parse(Console.ReadLine());
+
+            Console.Write("How many bonus points are associated with this goal? ");
+            int bonusPoints = int.Parse(Console.ReadLine());
+
+            _goals.Add(new ChecklistGoal(_goalType, title, description, pointValue, numberToComplete, bonusPoints));
         }
     }
     public void DisplayGoals()
     {   
-        foreach (Goal goal in _goals)
+        Console.WriteLine("The goals are:");
+        for (int i = 0; i < _goals.Count; i++)
         {
-            goal.DisplayGoal();
+            Console.Write($"{i + 1}. ");
+            _goals[i].DisplayGoal();
         }
-        
     }
     public void Save(string filename)
     {
         using (StreamWriter outputFile = new StreamWriter(filename))
         {
+            outputFile.WriteLine(_pointTotal);
             foreach (Goal goal in _goals)
             {
                 outputFile.WriteLine(goal.FileEntry());
@@ -96,9 +124,11 @@ public class Menu
     {
         string[] lines = System.IO.File.ReadAllLines(filename);
 
-        foreach (string line in lines)
+        _pointTotal = int.Parse(lines[0]);
+
+        for (int i = 1; i < lines.Length; i++)
         {
-            string[] parts = line.Split("|");
+            string[] parts = lines[i].Split("|");
             string goalType = parts[0];
 
             if (goalType == "Simple")
@@ -106,8 +136,9 @@ public class Menu
                 string title = parts[1];
                 string description = parts[2];
                 int points = int.Parse(parts[3]);
+                bool isComplete = bool.Parse(parts[4]);
 
-                _goals.Add(new SimpleGoal(goalType, title, description, points));
+                _goals.Add(new SimpleGoal(goalType, title, description, points, isComplete));
             }
             else if (goalType == "Eternal")
             {
@@ -123,9 +154,11 @@ public class Menu
                 string description = parts[2];
                 int points = int.Parse(parts[3]);
                 int numberToComplete = int.Parse(parts[4]);
-                
+                int bonusPoints = int.Parse(parts[5]);
+                int timesCompleted = int.Parse(parts[6]);
+                bool isComplete = bool.Parse(parts[7]);
 
-                _goals.Add(new ChecklistGoal(goalType, title, description, points, numberToComplete));
+                _goals.Add(new ChecklistGoal(goalType, title, description, points, numberToComplete, bonusPoints, timesCompleted, isComplete));
             }
         }
     }
@@ -134,12 +167,28 @@ public class Menu
         Console.WriteLine("The goals are:");
         for (int i = 0 ; i < _goals.Count; i++)
         {
-            Console.Write($"{i + 1}.");
-            _goals[i].DisplayGoal();
+            Console.Write($"{i + 1}. ");
+            Console.WriteLine($"{_goals[i].GetTitle()}");
         }  
-            Console.WriteLine("Which goal would you like to record an event for? ");
-            string goalEvent = Console.ReadLine();
+    
+        Console.Write("Which goal would you like to record an event for? ");
+        int goalNumber = int.Parse(Console.ReadLine()) - 1;
 
-        
+        Goal goalEvent = _goals[goalNumber];
+        int pointsEarned = goalEvent.RecordGoalEvent();
+
+        Console.WriteLine($"Congratulations! You have earned {pointsEarned} points!");
+        _pointTotal += pointsEarned;
+        Console.WriteLine($"You now have {_pointTotal} points");
+
+        if (_pointTotal >= 500)
+        {
+            if (_rank != "Goal Overlord")
+            Console.WriteLine($"You have earned the rank of {GetRank()}!");
+            else if (_rank != "Goal Master")
+            Console.WriteLine($"You have earned the rank of {GetRank()}!");
+            else if (_rank != "Goal Getter")
+            Console.WriteLine($"You have earned the rank of {GetRank()}!");
+        }
     }
 }

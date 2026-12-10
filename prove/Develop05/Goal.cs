@@ -12,8 +12,12 @@ public abstract class Goal
         _description = description;
         _points = points;
     }
-
+    public string GetTitle()
+    {
+        return _title;
+    }
     public abstract bool IsComplete();
     public abstract void DisplayGoal();
     public abstract string FileEntry();
+    public abstract int RecordGoalEvent();
 }

@@ -1,0 +1,4 @@
+800
+Simple|Give a talk|Speak in Sacrament metting when asked|100|True
+Eternal|Study the scriptures|Study for at least 10 minutes|50
+Checklist|Attend the temple|Attend and perform any ordinance|50|3|500|3|True

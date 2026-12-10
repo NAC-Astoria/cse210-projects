@@ -20,4 +20,8 @@ public class EternalGoal : Goal
     {
         return $"{_goalType}|{_title}|{_description}|{_points}";
     }
+    public override int RecordGoalEvent()
+    {
+        return _points;
+    }
 }
